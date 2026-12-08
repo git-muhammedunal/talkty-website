@@ -27,6 +27,7 @@ assets/logo.png       512 px, TalktyLogo.png'den (köşeleri yuvarlak)
 assets/apple-touch-icon.png  180 px, AppIcon.png'den
 assets/favicon.png    64 px, TalktyLogo.png'den
 assets/screens/*.jpg  App Store görselleri (01-konusma, 02-bugun, 03-kelime, 04-okuma, 05-tamamlama), ~/Desktop/talkty-app-store/yuklenecek-1206x2622/'den 599×1304 JPEG %78 (105–135 KB)
+assets/slider.js      ana sayfa ekran kaydırıcısı
 tools/build_privacy.py       privacy.html üretici
 tools/privacy.template.html  gizlilik sayfası iskeleti
 .nojekyll
@@ -62,10 +63,12 @@ Ortaya 16 numaralı bölüm + "İletişim" çıkar.
   metin #1d1d1f / #f5f5f7, ikincil #6e6e73 / #a1a1a6, çizgi #d2d2d7 / #38383a, vurgu (Talkty Mavisi) #0066cc / #2997ff.
 - Yapışkan üst çubuk (52 px, bulanık zemin): logo + "Talkty", sağda Ana sayfa · Destek · Gizlilik (geçerli sayfa kalın).
 - Ana sayfa: 128 px logo (başlık ve alt başlık `text-wrap: balance`), başlık "Her gün biraz İngilizce pratik yap.", alt başlık ("…Bildiğin İngilizceyi konuşarak, dinleyerek ve okuyarak pekiştir. Apple Intelligence ile çalışır."), sekme başlığı "Talkty: İngilizce pratik uygulaması", düğme, altı kart (18 px köşe).
-- Ekran şeridi: başlık bloğu ile kartlar arasında, `.wrap` dışında tam genişlik (en fazla 1100 px); beş görsel 200 px genişlik, 20 px köşe, gölge, 16 px aralık, masaüstünde ortalı yan yana; 640 px altında 62vw genişlik, yatay kaydırma (scroll-snap, kaydırma çubuğu gizli); `loading="lazy"`, alt metinleri görselin başlığı.
+- Ekran kaydırıcısı (slider; 8 Ara 2026'da şeritten çevrildi): başlık bloğu ile kartlar arasında, `.wrap` dışında (en fazla 1100 px, kenarları %8 maskeyle solar). Etkin görsel ortada, 260 px (640 px altında 66vw), tam opak; komşular %45 opak ve %90 ölçekli, 20 px (telefonda 12 px) aralık, 24 px köşe, gölge. Yatay scroll-snap; altında ‹ · noktalar · › (36 px yuvarlak ok düğmeleri; etkin nokta 22 px geniş, vurgu renginde). `assets/slider.js`: 4 sn'de bir kendiliğinden ilerler, sondan başa döner; fare üstündeyken, sekme gizliyken durur; ok, nokta, komşu görsele tıklama, klavye ←/→ ya da dokunup kaydırma kendiliğinden geçişi kapatır; `prefers-reduced-motion` açıksa kendiliğinden geçiş ve yumuşak kaydırma yok. İlk görsel hemen, kalanlar `loading="lazy"`; alt metinleri görselin başlığı.
 - Alt bilgi: "© 2026 Muhammed Ünal" · e-posta · Destek · Gizlilik.
 
 ## Karar kaydı
+
+- **8 Ara 2026:** ekran şeridi kaydırıcıya (slider) çevrildi (kullanıcı isteği). Oklar önce görsellerin iki yanındaydı, komşu görselin üstüne bindiği için noktaların iki yanına alındı.
 
 - **8 Ara 2026:** ana sayfaya App Store görselleri eklendi (kullanıcı onayı). Neden: sayfada uygulamayı gösteren görüntü yoktu; görsellerde başlık ve cihaz çerçevesi hazır. Asıllar (~1,2 MB) yerine küçültülmüş JPEG. Uygulama arayüzü değişince App Store görselleriyle birlikte burada da yenilenir.
 

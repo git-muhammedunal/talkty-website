@@ -54,14 +54,27 @@ a:hover { text-decoration: underline; }
 .card h2 { font-size: 21px; margin: 0 0 8px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--text-2); }
 
-/* Ekran görüntüsü şeridi (App Store görselleri) */
-.gallery { padding: 8px 0 24px; }
-.gallery-track { display: flex; gap: 16px; max-width: 1100px; margin: 0 auto; padding: 0 22px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; justify-content: safe center; }
-.gallery-track::-webkit-scrollbar { display: none; }
-.gallery-track img { flex: 0 0 auto; width: 200px; height: auto; border-radius: 20px; scroll-snap-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+/* Ekran görüntüsü kaydırıcısı (App Store görselleri) */
+.slider { --slide: 260px; padding: 8px 0 28px; }
+.slider-viewport { position: relative; max-width: 1100px; margin: 0 auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.slider-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 12px calc(50% - var(--slide) / 2) 24px; outline: none; }
+.slider-track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 var(--slide); margin: 0; scroll-snap-align: center; opacity: .45; transform: scale(.9); transition: opacity .35s ease, transform .35s ease; cursor: pointer; }
+.slide.is-active { opacity: 1; transform: none; cursor: default; }
+.slide img { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+.slider-controls { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.slider-arrow { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--bg-2); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.slider-arrow:hover { background: var(--line); }
+.slider-dots { display: flex; justify-content: center; gap: 8px; }
+.slider-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 4px; background: var(--line); cursor: pointer; transition: width .3s ease, background .3s ease; }
+.slider-dots button[aria-selected="true"] { width: 22px; background: var(--accent); }
 @media (max-width: 640px) {
-  .gallery-track { justify-content: flex-start; }
-  .gallery-track img { width: 62vw; }
+  .slider { --slide: 66vw; }
+  .slider-track { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider-track { scroll-behavior: auto; }
+  .slide { transition: none; }
 }
 
 /* Metin sayfaları */

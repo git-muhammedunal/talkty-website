@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/slider.js" defer></script>
 </head>
 <body>
   <nav class="nav">
@@ -30,13 +31,20 @@
     </section>
   </main>
 
-  <section class="gallery" aria-label="Uygulamadan ekranlar">
-    <div class="gallery-track">
-      <img src="assets/screens/01-konusma.jpg" alt="Konuşma ekranı: Konuşarak pratik yap" width="599" height="1304" loading="lazy">
-      <img src="assets/screens/02-bugun.jpg" alt="Bugün ekranı: Her gün kısa bir pratik" width="599" height="1304" loading="lazy">
-      <img src="assets/screens/03-kelime.jpg" alt="Kelime pratiği: Her seferinde yeni kelimeler" width="599" height="1304" loading="lazy">
-      <img src="assets/screens/04-okuma.jpg" alt="Okuma pratiği: Sesli oku, anında geri bildirim al" width="599" height="1304" loading="lazy">
-      <img src="assets/screens/05-tamamlama.jpg" alt="Tamamlama pratiği: Takıldığın soru geri gelir" width="599" height="1304" loading="lazy">
+  <section class="slider" aria-roledescription="kaydırıcı" aria-label="Uygulamadan ekranlar">
+    <div class="slider-viewport">
+      <div class="slider-track" tabindex="0">
+        <figure class="slide" role="group" aria-roledescription="slayt" aria-label="1 / 5"><img src="assets/screens/01-konusma.jpg" alt="Konuşma ekranı: Konuşarak pratik yap" width="599" height="1304"></figure>
+        <figure class="slide" role="group" aria-roledescription="slayt" aria-label="2 / 5"><img src="assets/screens/02-bugun.jpg" alt="Bugün ekranı: Her gün kısa bir pratik" width="599" height="1304" loading="lazy"></figure>
+        <figure class="slide" role="group" aria-roledescription="slayt" aria-label="3 / 5"><img src="assets/screens/03-kelime.jpg" alt="Kelime pratiği: Her seferinde yeni kelimeler" width="599" height="1304" loading="lazy"></figure>
+        <figure class="slide" role="group" aria-roledescription="slayt" aria-label="4 / 5"><img src="assets/screens/04-okuma.jpg" alt="Okuma pratiği: Sesli oku, anında geri bildirim al" width="599" height="1304" loading="lazy"></figure>
+        <figure class="slide" role="group" aria-roledescription="slayt" aria-label="5 / 5"><img src="assets/screens/05-tamamlama.jpg" alt="Tamamlama pratiği: Takıldığın soru geri gelir" width="599" height="1304" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-arrow prev" type="button" aria-label="Önceki ekran">‹</button>
+      <div class="slider-dots" role="tablist" aria-label="Ekran seç"></div>
+      <button class="slider-arrow next" type="button" aria-label="Sonraki ekran">›</button>
     </div>
   </section>
 
