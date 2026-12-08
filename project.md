@@ -14,6 +14,7 @@ Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiksiz tutulur; he
   - Destek (App Store Support URL): `…/support.html`
   - Pazarlama URL'si (isteğe bağlı): ana sayfa
 - `.nojekyll`: Jekyll işlemesi kapalı, dosyalar olduğu gibi sunulur.
+- Önbellek: Pages `max-age=600` verir. `style.css` ve `slider.js` bağlantılarında sürüm eki var (`?v=3`); CSS/JS değişince dört dosyada (3 sayfa + `tools/privacy.template.html`) sayı bir artırılır. Tarayıcıda eski görünürse ⌘⇧R.
 - Derleme adımı yok; düz HTML + tek CSS. Push sonrası Pages 1–2 dakikada güncellenir.
 
 ## Dosya yapısı
