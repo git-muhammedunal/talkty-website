@@ -1,0 +1,74 @@
+# Talkty web sitesi — proje belgesi
+
+Talkty iOS uygulamasının (ayrı, private repo: `../talkty`) tanıtım, destek ve gizlilik sayfaları. GitHub Pages ile yayınlanır.
+Bu belge siteyi sıfırdan bugünkü haline getirecek kadar eksiksiz tutulur; her değişiklik aynı turda buraya işlenir.
+
+## Yayın
+
+- Repo: `https://github.com/git-muhammedunal/talkty-website` (**public**; ücretsiz hesapta Pages yalnız public repodan yayınlanır,
+  uygulama kodu private repoda kalır).
+- Pages ayarı: Settings → Pages → Source "Deploy from a branch" → `main` / `/ (root)`.
+- Adresler:
+  - Ana sayfa: `https://git-muhammedunal.github.io/talkty-website/`
+  - Gizlilik (App Store Privacy Policy URL, uygulamadaki `TalktyLegal.privacyPolicyURL`): `…/privacy.html`
+  - Destek (App Store Support URL): `…/support.html`
+  - Pazarlama URL'si (isteğe bağlı): ana sayfa
+- `.nojekyll`: Jekyll işlemesi kapalı, dosyalar olduğu gibi sunulur.
+- Derleme adımı yok; düz HTML + tek CSS. Push sonrası Pages 1–2 dakikada güncellenir.
+
+## Dosya yapısı
+
+```
+index.html            ana sayfa (tanıtım)
+support.html          destek: e-posta kutusu + sık sorulanlar
+privacy.html          gizlilik politikası — ELLE DÜZENLENMEZ, tools/ ile üretilir
+assets/style.css      ortak stil
+assets/logo.png       512 px, TalktyLogo.png'den (köşeleri yuvarlak)
+assets/apple-touch-icon.png  180 px, AppIcon.png'den
+assets/favicon.png    64 px, TalktyLogo.png'den
+tools/build_privacy.py       privacy.html üretici
+tools/privacy.template.html  gizlilik sayfası iskeleti
+.nojekyll
+```
+
+## Gizlilik sayfası (kaynak: talkty `docs/16-gizlilik.md`)
+
+Metnin tek kaynağı uygulama reposundaki `docs/16-gizlilik.md` alıntı bloğudur (uygulama içi `PrivacyPolicyContent` ile birebir).
+Gizlilik metni değişince:
+
+```sh
+python3 -I tools/build_privacy.py ../talkty/docs/16-gizlilik.md tools/privacy.template.html > privacy.html
+```
+
+Betik: ilk alıntı satırından başlık ve "Son güncelleme" tarihini alır; `**N. Başlık.**` → `<h2>`, `• ` satırları → `<ul>`,
+boş alıntı satırı → paragraf sonu, art arda satırlar → `<br>`, `**…**` → `<strong>`, destek e-postası → `mailto:` bağlantısı.
+Ortaya 16 numaralı bölüm + "İletişim" çıkar.
+
+## İçerik kaynakları
+
+- Ana sayfa: talkty `docs/24-tanitim-icerikleri.md` §24.7, şu düzeltmelerle (8 Ara 2026; uygulamanın son haline göre):
+  "Konuş, dinle, oku, yaz" → "Konuş, dinle, oku" (Yazma 2 Ara'da kalktı); "Beş temel mod" → "Dört temel mod";
+  "tamamen cihazında" / "Yapay zeka cihazında çalışır" → "Apple Intelligence ile" (PCC kullanılıyor, §16 28 Kas notu);
+  "hazır bir listeden gelmez … üretilir" → "seviyene ve seçtiğin konuya göre hazırlanır" (artık katalog var);
+  Pro listesine Hikayeler eklendi. Düğme "Yakında App Store'da" (pasif); App Store kimliği alınınca gerçek bağlantıyla değiştirilir.
+- Destek: talkty `docs/17-app-store.md` "Destek URL'si" metni + §24.10 SSS birleştirildi; "İnternet gerekiyor mu?" yanıtı
+  PCC'ye göre yeniden yazıldı ("Zorunlu değil…"), Hikayeler eklendi, "Satın alımımı nasıl geri yüklerim?" ayrı soru.
+
+## Görünüm
+
+- Apple tarzı sade tek sütun, en fazla 760 px; sistem yazı tipi (`-apple-system`), 17 px gövde.
+- Renkler (açık / koyu, `prefers-color-scheme` ile kendiliğinden): zemin #ffffff / #000000, kart #f5f5f7 / #1c1c1e,
+  metin #1d1d1f / #f5f5f7, ikincil #6e6e73 / #a1a1a6, çizgi #d2d2d7 / #38383a, vurgu (Talkty Mavisi) #0066cc / #2997ff.
+- Yapışkan üst çubuk (52 px, bulanık zemin): logo + "Talkty", sağda Ana sayfa · Destek · Gizlilik (geçerli sayfa kalın).
+- Ana sayfa: 128 px logo, başlık "İngilizceyi konuşarak öğren.", alt başlık, düğme, altı kart (18 px köşe).
+- Alt bilgi: "© 2026 Muhammed Ünal" · e-posta · Destek · Gizlilik.
+
+## Karar kaydı
+
+- **8 Ara 2026:** Gizlilik/destek sitesi Google Sites yerine GitHub Pages. Neden: yeni Google Sites HTML içe aktarmıyor
+  (yalnız iframe içinde gömme; kaydırma, mobil ölçek, bağlantı sorunları), her metin değişikliğinde elle kopyalamak gerekiyordu.
+  Reddedilen: Google Sites'ta elle kurmak; private repodan Pages (GitHub Pro gerekir). Netlify/Cloudflare Pages de uygundu,
+  repo zaten GitHub'da olduğu için Pages seçildi.
+- **8 Ara 2026:** Yalnız Türkçe (uygulama ve gizlilik metni Türkçe). Gerekirse ileride `en/` altında İngilizce sürüm.
+- **8 Ara 2026:** CSS düzeltmesi — `.doc` yalnız üst/alt boşluk verir; önce `padding` kısaltması `.wrap`'ın 22 px yan boşluğunu eziyordu
+  (telefonda metin kenara yapışıyordu).
