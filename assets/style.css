@@ -90,6 +90,20 @@ a:hover { text-decoration: underline; }
 .contact p { margin: 0; }
 .contact .mail { font-size: 20px; font-weight: 600; }
 
+/* Kılavuz */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.toc a { background: var(--bg-2); border-radius: 980px; padding: 6px 14px; font-size: 15px; color: var(--text); }
+.toc a:hover { text-decoration: none; background: var(--line); }
+.doc h2[id] { scroll-margin-top: 70px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+.tile { background: var(--bg-2); border-radius: 16px; padding: 16px 18px; border-top: 4px solid var(--tint, var(--accent)); }
+.tile h3 { font-size: 17px; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; }
+.tile p { margin: 0; font-size: 15px; color: var(--text-2); line-height: 1.45; }
+.badge { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #fff; background: var(--tint); border-radius: 6px; padding: 2px 6px; }
+.link-card { display: block; color: inherit; }
+.link-card:hover { text-decoration: none; background: var(--line); }
+.link-card p { color: var(--accent); }
+
 /* Alt bilgi */
 footer { border-top: 1px solid var(--line); color: var(--text-2); font-size: 14px; padding: 22px 0 40px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
@@ -97,5 +111,6 @@ footer a { color: var(--text-2); }
 
 @media (max-width: 480px) {
   .nav ul { gap: 14px; font-size: 14px; }
+  .nav ul li:first-child { display: none; }
   .hero { padding-top: 48px; }
 }
