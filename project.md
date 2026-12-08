@@ -65,6 +65,8 @@ Ortaya 16 numaralı bölüm + "İletişim" çıkar.
 
 ## Karar kaydı
 
+- **8 Ara 2026:** ilk push; Pages kullanıcı tarafından açıldı (bu makinede `gh` yok); dört adres 200 döndü. Uygulamadaki gizlilik adresi bu siteye geçti.
+
 - **8 Ara 2026:** Gizlilik/destek sitesi Google Sites yerine GitHub Pages. Neden: yeni Google Sites HTML içe aktarmıyor
   (yalnız iframe içinde gömme; kaydırma, mobil ölçek, bağlantı sorunları), her metin değişikliğinde elle kopyalamak gerekiyordu.
   Reddedilen: Google Sites'ta elle kurmak; private repodan Pages (GitHub Pro gerekir). Netlify/Cloudflare Pages de uygundu,
