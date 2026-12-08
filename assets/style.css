@@ -43,6 +43,7 @@ a:hover { text-decoration: underline; }
 /* Ana sayfa */
 .hero { text-align: center; padding: 72px 0 40px; }
 .hero img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+.hero h1, .hero p { text-wrap: balance; }
 .hero h1 { font-size: clamp(34px, 7vw, 52px); line-height: 1.1; letter-spacing: -0.02em; margin: 28px 0 14px; }
 .hero p { font-size: 20px; color: var(--text-2); margin: 0 auto; max-width: 600px; }
 .cta { display: inline-block; margin-top: 28px; padding: 12px 24px; border-radius: 980px; background: var(--accent); color: #fff; font-weight: 600; }
@@ -52,6 +53,16 @@ a:hover { text-decoration: underline; }
 .card { background: var(--bg-2); border-radius: var(--radius); padding: 24px 26px; }
 .card h2 { font-size: 21px; margin: 0 0 8px; letter-spacing: -0.01em; }
 .card p { margin: 0; color: var(--text-2); }
+
+/* Ekran görüntüsü şeridi (App Store görselleri) */
+.gallery { padding: 8px 0 24px; }
+.gallery-track { display: flex; gap: 16px; max-width: 1100px; margin: 0 auto; padding: 0 22px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; justify-content: safe center; }
+.gallery-track::-webkit-scrollbar { display: none; }
+.gallery-track img { flex: 0 0 auto; width: 200px; height: auto; border-radius: 20px; scroll-snap-align: center; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+@media (max-width: 640px) {
+  .gallery-track { justify-content: flex-start; }
+  .gallery-track img { width: 62vw; }
+}
 
 /* Metin sayfaları */
 .doc { padding-top: 48px; padding-bottom: 56px; }
