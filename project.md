@@ -60,10 +60,12 @@ Ortaya 16 numaralı bölüm + "İletişim" çıkar.
 - Renkler (açık / koyu, `prefers-color-scheme` ile kendiliğinden): zemin #ffffff / #000000, kart #f5f5f7 / #1c1c1e,
   metin #1d1d1f / #f5f5f7, ikincil #6e6e73 / #a1a1a6, çizgi #d2d2d7 / #38383a, vurgu (Talkty Mavisi) #0066cc / #2997ff.
 - Yapışkan üst çubuk (52 px, bulanık zemin): logo + "Talkty", sağda Ana sayfa · Destek · Gizlilik (geçerli sayfa kalın).
-- Ana sayfa: 128 px logo, başlık "İngilizceni konuşarak pratik yap.", alt başlık ("…Bildiğin İngilizceyi her gün konuşarak, dinleyerek ve okuyarak pekiştir — Apple Intelligence ile."), sekme başlığı "Talkty — İngilizce pratik uygulaması", düğme, altı kart (18 px köşe).
+- Ana sayfa: 128 px logo, başlık "Her gün biraz İngilizce pratik yap.", alt başlık ("…Bildiğin İngilizceyi konuşarak, dinleyerek ve okuyarak pekiştir — Apple Intelligence ile."), sekme başlığı "Talkty — İngilizce pratik uygulaması", düğme, altı kart (18 px köşe).
 - Alt bilgi: "© 2026 Muhammed Ünal" · e-posta · Destek · Gizlilik.
 
 ## Karar kaydı
+
+- **8 Ara 2026:** başlık "İngilizceni konuşarak pratik yap." → "Her gün biraz İngilizce pratik yap." (kullanıcı: önceki cümle devrik/akışsız; aday "Her gün biraz konuşarak İngilizce pratik yap" uzun bulundu, "konuşarak" alt başlıkta ve ilk kartta zaten var). Alt başlıktan "her gün" tekrarı çıktı.
 
 - **8 Ara 2026:** başlık "İngilizceyi konuşarak öğren." → "İngilizceni konuşarak pratik yap." (kullanıcı: uygulamanın ana amacı pratik yapmak, öğretmek değil; hedef kitle İngilizceyi bilen ama konuşurken takılan, talkty §24.1). Alt başlık ve sekme başlığı da pratiğe göre.
 
