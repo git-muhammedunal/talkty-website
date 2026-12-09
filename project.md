@@ -93,3 +93,4 @@ Ortaya 16 numaralı bölüm + "İletişim" çıkar.
 - **8 Ara 2026:** Yalnız Türkçe (uygulama ve gizlilik metni Türkçe). Gerekirse ileride `en/` altında İngilizce sürüm.
 - **8 Ara 2026:** CSS düzeltmesi — `.doc` yalnız üst/alt boşluk verir; önce `padding` kısaltması `.wrap`'ın 22 px yan boşluğunu eziyordu
   (telefonda metin kenara yapışıyordu).
+- **9 Ara 2026:** Cihaz satırlarından iPad çıktı (`index.html` gereksinimler, `support.html` SSS, `guide.html`): Talkty 1.0 yalnız iPhone gönderiliyor (talkty §17 "1.0 yalnız iPhone"). iPad güncellemeyle gelince geri eklenir.
