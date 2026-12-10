@@ -94,3 +94,4 @@ Ortaya 16 numaralı bölüm + "İletişim" çıkar.
 - **8 Ara 2026:** CSS düzeltmesi — `.doc` yalnız üst/alt boşluk verir; önce `padding` kısaltması `.wrap`'ın 22 px yan boşluğunu eziyordu
   (telefonda metin kenara yapışıyordu).
 - **9 Ara 2026:** Cihaz satırlarından iPad çıktı (`index.html` gereksinimler, `support.html` SSS, `guide.html`): Talkty 1.0 yalnız iPhone gönderiliyor (talkty §17 "1.0 yalnız iPhone"). iPad güncellemeyle gelince geri eklenir.
+- **10 Ara 2026:** `privacy.html` yeniden üretildi (talkty §16, son güncelleme 10 Aralık 2026): App Store 5.1.1(i)/5.1.2(i) reddi sonrası Gemini kullanım amacı (bölüm 5), ücretsiz/ücretli katman farkı ve "Üçüncü tarafla paylaşım ve koruma" paragrafı (bölüm 6), "yalnız açık izninizle" (bölüm 11). Commit 7030c15.
